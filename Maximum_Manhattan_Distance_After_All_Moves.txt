@@ -1,0 +1,29 @@
+3968. Maximum Manhattan Distance After All Moves
+
+You are given a string moves consisting of the characters 'U', 'D', 'L', 'R', and '_'.
+
+Starting from the origin (0, 0), each character represents one move on a 2D plane:
+
+'U': Move up by 1 unit.
+'D': Move down by 1 unit.
+'L': Move left by 1 unit.
+'R': Move right by 1 unit.
+'_': Can be independently replaced with any one of 'U', 'D', 'L', or 'R'.
+Return the maximum Manhattan distance from the origin that can be achieved after all moves have been performed.
+
+class Solution {
+public:
+    int maxDistance(string moves) {
+        int n=moves.length();
+        int x=0,y=0;
+        int blank=0;
+        for(char ch: moves){
+            if(ch=='U') y++;
+            else if(ch=='D') y--;
+            else if(ch=='L') x--;
+            else if(ch=='R') x++;
+            else if(ch=='_') blank++;
+        }
+        return abs(x)+abs(y)+blank;
+    }
+};
